@@ -147,6 +147,8 @@ html, body {
   text-shadow: 0 0 6px rgba(160, 220, 255, 0.4);
   word-wrap: break-word;
   max-width: 100%;
+  max-height: calc(7 * 1.5em); /* max 7 lines */
+  overflow: hidden;
 }
 
 .cursor {
