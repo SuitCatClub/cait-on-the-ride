@@ -4,6 +4,21 @@
   const thoughtEl = document.getElementById('thought-text');
   const cursorEl = document.getElementById('cursor');
   const dateEl = document.getElementById('thought-date');
+  const promptEl = document.querySelector('.prompt');
+
+  // ASCII cat faces — rotates with each thought
+  const faces = [
+    '(=^.^=)',
+    '(=^-^=)',
+    '(=^o^=)',
+    '(=^w^=)',
+    '(=^·^=)',
+    '(=^ω^=)',
+  ];
+
+  function randomFace() {
+    return faces[Math.floor(Math.random() * faces.length)];
+  }
 
   // Load thoughts
   let thoughts = [];
@@ -63,6 +78,9 @@
     setTimeout(() => {
       thoughtEl.textContent = '';
       thoughtEl.style.opacity = '1';
+
+      // New face for new thought
+      promptEl.textContent = `${randomFace()} cait:~$`;
 
       // Pick a different thought
       const nextThought = thoughts[Math.floor(Math.random() * thoughts.length)];
