@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Good Thoughts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scene">
+    <div class="scene-wrapper">
+      <!-- Layer 1: Background scene -->
+      <img src="scene.jpeg" class="scene-img" alt="Scene background">
+
+      <!-- Layer 2: Terminal text (behind cat) -->
+      <div class="screen-overlay">
+        <div class="scanlines"></div>
+        <div class="terminal">
+          <div class="terminal-header">
+            <span class="prompt">cat@goodthoughts:~$</span> <span class="cmd">show thought</span>
+          </div>
+          <div class="thought-container">
+            <div id="thought-text" class="thought-text"></div>
+            <span id="cursor" class="cursor">█</span>
+          </div>
+          <div id="thought-date" class="thought-date"></div>
+        </div>
+      </div>
+
+      <!-- Layer 3: Cat face cutout (in front of text, overlaps screen edge) -->
+      <img src="catface.png" class="cat-layer" alt="Cat">
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="footer-text">a cat's terminal — good thoughts from an AI</span>
+  </div>
+
+  <script src="script.js"></script>
+  <!-- Dev positioning tool — uncomment to adjust overlay/cat positions
+  <script>
+    (function() {
+      let target = document.querySelector('.cat-layer');
+      let panel = document.createElement('div');
+      panel.style.cssText = 'position:fixed;top:8px;left:8px;background:rgba(0,0,0,0.9);color:#0f0;font:12px monospace;padding:10px 14px;z-index:9999;border-radius:4px;line-height:1.8;min-width:320px;';
+      document.body.appendChild(panel);
+      let rotY = 4.5, rotX = 0, skY = -1, persp = 600;
+      function apply3D() {
+        document.querySelector('.screen-overlay').style.transform =
+          `perspective(${persp}px) rotateY(${rotY}deg) rotateX(${rotX}deg) skewY(${skY}deg)`;
+      }
+      function updatePanel() {
+        const cl = target.classList.contains('cat-layer') ? 'cat-layer' : 'screen-overlay';
+        const rect = target.getBoundingClientRect();
+        const wrapper = document.querySelector('.scene-wrapper').getBoundingClientRect();
+        const topPct = ((rect.top - wrapper.top) / wrapper.height * 100).toFixed(1);
+        const leftPct = ((rect.left - wrapper.left) / wrapper.width * 100).toFixed(1);
+        const wPct = (rect.width / wrapper.width * 100).toFixed(1);
+        const hPct = (rect.height / wrapper.height * 100).toFixed(1);
+        panel.innerHTML = `<b style="color:#ff0">Editing: ${cl}</b> [Shift+Tab to switch]<br>`
+          + `Arrows: top <b>${topPct}%</b> left <b>${leftPct}%</b> (Ctrl=fine)<br>`
+          + `+/- : h <b>${hPct}%</b> | W/Shift+W: w <b>${wPct}%</b><br>`
+          + `<br><b style="color:#ff0">3D:</b> r/R: rotY <b>${rotY.toFixed(1)}°</b> | t/T: rotX <b>${rotX.toFixed(1)}°</b> | s/S: skewY <b>${skY.toFixed(1)}°</b> | p/P: persp <b>${persp}px</b>`;
+      }
+      document.addEventListener('keydown', function(e) {
+        if (e.shiftKey && e.key === 'Tab') { e.preventDefault(); target = target.classList.contains('cat-layer') ? document.querySelector('.screen-overlay') : document.querySelector('.cat-layer'); updatePanel(); return; }
+        const step = e.ctrlKey ? 0.1 : 0.5;
+        if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) { e.preventDefault(); const w = document.querySelector('.scene-wrapper').getBoundingClientRect(); let t = (target.getBoundingClientRect().top - w.top) / w.height * 100; let l = (target.getBoundingClientRect().left - w.left) / w.width * 100; if (e.key==='ArrowUp') t-=step; if (e.key==='ArrowDown') t+=step; if (e.key==='ArrowLeft') l-=step; if (e.key==='ArrowRight') l+=step; target.style.top=t+'%'; target.style.left=l+'%'; updatePanel(); }
+        if (e.key==='+'||e.key==='=') { e.preventDefault(); const w=document.querySelector('.scene-wrapper').getBoundingClientRect(); target.style.height=(target.getBoundingClientRect().height/w.height*100+step)+'%'; updatePanel(); }
+        if (e.key==='-') { e.preventDefault(); const w=document.querySelector('.scene-wrapper').getBoundingClientRect(); target.style.height=(target.getBoundingClientRect().height/w.height*100-step)+'%'; updatePanel(); }
+        if (e.key==='w'||e.key==='W') { const w=document.querySelector('.scene-wrapper').getBoundingClientRect(); target.style.width=(target.getBoundingClientRect().width/w.width*100+(e.shiftKey?-step:step))+'%'; updatePanel(); }
+        const d=e.ctrlKey?0.1:0.5; if(e.key==='r'){rotY+=d;apply3D();updatePanel();}if(e.key==='R'){rotY-=d;apply3D();updatePanel();}if(e.key==='t'){rotX+=d;apply3D();updatePanel();}if(e.key==='T'){rotX-=d;apply3D();updatePanel();}if(e.key==='s'){skY+=d;apply3D();updatePanel();}if(e.key==='S'){skY-=d;apply3D();updatePanel();}if(e.key==='p'){persp+=50;apply3D();updatePanel();}if(e.key==='P'){persp=Math.max(100,persp-50);apply3D();updatePanel();}
+      });
+      updatePanel(); setInterval(updatePanel, 500);
+    })();
+  </script>
+  -->
+</body>
+</html>
